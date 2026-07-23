@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambhav Jain | AI/ML Engineer</title>
+<meta name="description" content="Sambhav Jain — AI/ML Engineer building localized AI models and intelligent systems. Meet Swara, my personal AI assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="scanline"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-text">
+    <span data-txt="SAMBHAV JAIN">SAMBHAV JAIN</span>
+    <p class="loader-sub">welcome to my world — curated by Swara</p>
+  </div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- Nav -->
+<header class="nav">
+  <a href="#home" class="logo">S<span>J</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="Sambhav_Jain_Resume.pdf" download class="btn-download nav-download">
+    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3v10.59l3.3-3.3 1.4 1.42L12 17.41 6.3 11.7l1.4-1.42 3.3 3.3V3h1zM4 19h16v2H4z"/></svg>
+    Resume
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="section hero">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="dot-pulse"></span> WELCOME TO MY WORLD · CURATED BY SWARA</p>
+      <h1 class="hero-title">
+        <span class="line">I build</span>
+        <span class="line accent" data-text="INTELLIGENT">INTELLIGENT</span>
+        <span class="line">systems.</span>
+      </h1>
+      <p class="hero-sub">
+        Computer Science student &amp; <strong>AI/ML Engineer</strong> specializing in
+        localized AI models — from home security systems to my own personal AI
+        assistant, <strong>Swara</strong>.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Work</a>
+        <a href="Sambhav_Jain_Resume.pdf" download class="btn-ghost">Download CV ↓</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="num">3+</span><span class="label">Projects Shipped</span></div>
+        <div><span class="num">6+</span><span class="label">Frameworks &amp; Libraries</span></div>
+        <div><span class="num">2026</span><span class="label">Graduating</span></div>
+      </div>
+      <div class="pa-badge glass" id="paBadge">
+        <span class="pa-dot"></span>
+        <span class="pa-text">This entire experience is managed by <strong>Swara</strong>, my AI assistant</span>
+      </div>
+    </div>
+    <div class="scroll-hint"><span></span>SCROLL</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about">
+    <h2 class="section-title"><span class="idx">01</span> Profile</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Highly-driven computer science student and <strong>AI/ML Engineer</strong> with
+        growing expertise in building intelligent, localized systems — motivated to
+        advance through targeted mentorship and challenging projects.</p>
+        <ul class="about-points">
+          <li>AI/ML Engineer specializing in building localized AI models</li>
+          <li>Designed and developed a home security system</li>
+          <li>Built <strong>Swara</strong> — my own personal AI assistant that automates my daily workflow</li>
+          <li>Comfortable across the stack — from embedded logic to ML pipelines</li>
+        </ul>
+      </div>
+      <div class="about-card glass">
+        <h3>Soft Skills</h3>
+        <div class="chip-row">
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Adaptability</span>
+          <span class="chip">Active Listening</span>
+        </div>
+        <h3>Hobbies</h3>
+        <div class="chip-row">
+          <span class="chip">Gardening</span>
+          <span class="chip">Chess</span>
+          <span class="chip">Dancing</span>
+          <span class="chip">Sketching</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section skills">
+    <h2 class="section-title"><span class="idx">02</span> Skill Matrix</h2>
+    <div class="skills-grid">
+      <div class="skill-block glass">
+        <h3>Languages</h3>
+        <div class="bar-list">
+          <div class="bar-item"><span>Python</span><div class="bar"><i style="--v:95%"></i></div></div>
+          <div class="bar-item"><span>C / C++</span><div class="bar"><i style="--v:75%"></i></div></div>
+          <div class="bar-item"><span>Kotlin</span><div class="bar"><i style="--v:65%"></i></div></div>
+          <div class="bar-item"><span>Java</span><div class="bar"><i style="--v:70%"></i></div></div>
+        </div>
+      </div>
+      <div class="skill-block glass">
+        <h3>Frameworks &amp; Libraries</h3>
+        <div class="chip-row">
+          <span class="chip">NumPy</span>
+          <span class="chip">OpenCV</span>
+          <span class="chip">Pygame</span>
+          <span class="chip">Kivy</span>
+          <span class="chip">Flask</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">TensorFlow</span>
+        </div>
+      </div>
+      <div class="skill-block glass">
+        <h3>Database</h3>
+        <div class="chip-row">
+          <span class="chip">SQL</span>
+          <span class="chip">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section projects">
+    <h2 class="section-title"><span class="idx">03</span> Projects</h2>
+    <div class="projects-grid">
+      <article class="project-card glass">
+        <div class="project-glow"></div>
+        <span class="project-tag">Jun 2024 – Aug 2024 · My Personal AI Assistant</span>
+        <h3>Swara <span class="pa-inline">— meet my PA 👋</span></h3>
+        <p>My personal AI assistant — a virtual assistant I built to automate
+        tasks and help maintain focus while studying. Say hi, she's always on.</p>
+        <div class="chip-row">
+          <span class="chip">Pygame</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">TKinter</span>
+          <span class="chip">psutil</span>
+          <span class="chip">PyAutoGUI</span>
+        </div>
+        <a href="https://github.com/Loopitup/Swara" target="_blank" rel="noopener" class="project-link">
+          View on GitHub
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </article>
+
+      <article class="project-card glass">
+        <div class="project-glow"></div>
+        <span class="project-tag">In Progress · Mobile App</span>
+        <h3>E-mali <span class="pa-inline">🌱</span></h3>
+        <p>A mobile app for farmers and gardeners to detect plant diseases and
+        health issues by simply scanning a photo — putting AI-powered
+        crop diagnosis in everyone's pocket.</p>
+        <div class="chip-row">
+          <span class="chip">Computer Vision</span>
+          <span class="chip">Kotlin</span>
+          <span class="chip">TensorFlow</span>
+        </div>
+      </article>
+
+      <article class="project-card glass">
+        <div class="project-glow"></div>
+        <span class="project-tag">Independent Build</span>
+        <h3>Home Security System</h3>
+        <p>Designed and developed an intelligent home security system, applying
+        computer vision and embedded logic for real-world monitoring.</p>
+        <div class="chip-row">
+          <span class="chip">Python</span>
+          <span class="chip">OpenCV</span>
+        </div>
+      </article>
+
+      <article class="project-card glass">
+        <div class="project-glow"></div>
+        <span class="project-tag">Ongoing</span>
+        <h3>Localized AI Models</h3>
+        <p>Building and training AI models designed to run locally — reducing
+        dependency on cloud inference for privacy and speed.</p>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span>
+          <span class="chip">TensorFlow</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section education">
+    <h2 class="section-title"><span class="idx">04</span> Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass">
+          <span class="timeline-year">2026</span>
+          <h3>Manipal University Jaipur</h3>
+          <p>Computer Science — undergraduate</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass">
+          <span class="timeline-year">2023</span>
+          <h3>Alwar Public School</h3>
+          <p>Secondary Education</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <h2 class="section-title"><span class="idx">05</span> Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="contact-lead">Have an opportunity, a project, or just want to talk AI/ML? My inbox is open.</p>
+        <a href="mailto:sambhav170205@gmail.com" class="contact-line">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          sambhav170205@gmail.com
+        </a>
+        <a href="#" target="_blank" rel="noopener" class="contact-line">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.24 8.25h4.5V23h-4.5V8.25zM8.5 8.25h4.31v2.01h.06c.6-1.13 2.06-2.32 4.24-2.32 4.53 0 5.37 2.98 5.37 6.86V23h-4.5v-6.86c0-1.64-.03-3.75-2.29-3.75-2.29 0-2.64 1.79-2.64 3.63V23h-4.5V8.25z"/></svg>
+          LinkedIn
+        </a>
+        <a href="Sambhav_Jain_Resume.pdf" download class="btn-primary contact-download">
+          Download Resume ↓
+        </a>
+      </div>
+      <div class="contact-visual glass">
+        <div class="orbit-wrap">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+          <div class="orbit-core">SJ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Sambhav Jain. Built with HTML, CSS &amp; Three.js.</p>
+  </footer>
+
+</main>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
