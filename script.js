@@ -182,12 +182,13 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   nodePositions.forEach((v, i) => { nodeArr[i*3] = v.x; nodeArr[i*3+1] = v.y; nodeArr[i*3+2] = v.z; });
   nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodeArr, 3));
   const nodeMat = new THREE.PointsMaterial({
-    size: 0.05,
+    size: 0.11,
     color: 0x5eead4,
     transparent: true,
     opacity: 0.9,
     depthWrite: false,
-    blending: THREE.AdditiveBlending
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true
   });
   const nodeCloud = new THREE.Points(nodeGeo, nodeMat);
 
@@ -224,6 +225,16 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   const core = new THREE.Mesh(coreGeo, coreMat);
   scene.add(core);
 
+  // highlight marker — lights up whichever node is currently hovered/tapped
+  const highlightGeo = new THREE.SphereGeometry(0.16, 12, 12);
+  const highlightMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 0.95,
+    depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const highlightMesh = new THREE.Mesh(highlightGeo, highlightMat);
+  highlightMesh.visible = false;
+  scene.add(highlightMesh);
+
   let targetX = 0, targetY = 0;
   window.addEventListener('mousemove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -256,7 +267,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   const nodeFacts = nodePositions.map((_, i) => FACTS[i % FACTS.length]);
 
   const raycaster = new THREE.Raycaster();
-  raycaster.params.Points.threshold = 0.14;
+  raycaster.params.Points.threshold = 0.4;
   const ndc = new THREE.Vector2(-99, -99);
   const tooltip = document.getElementById('nodeTooltip');
   let hoveredIndex = -1;
@@ -278,12 +289,17 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         hoveredIndex = idx;
         tooltip.textContent = nodeFacts[idx];
         tooltip.classList.add('show');
+        highlightMesh.visible = true;
       }
+      const wp = nodePositions[idx].clone();
+      nodeCloud.localToWorld(wp);
+      highlightMesh.position.copy(wp);
       tooltip.style.left = pointerX + 'px';
       tooltip.style.top = pointerY + 'px';
     } else if (hoveredIndex !== -1) {
       hoveredIndex = -1;
       tooltip.classList.remove('show');
+      highlightMesh.visible = false;
     }
   }
 
