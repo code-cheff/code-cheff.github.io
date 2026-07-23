@@ -416,6 +416,31 @@ main { position: relative; z-index: 3; }
   border-radius: 2px;
   transform: rotate(45deg);
 }
+.fun-stats { margin-top: 26px; }
+.fun-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  width: fit-content;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .2s, transform .2s;
+}
+.fun-stat:hover { border-color: var(--accent); transform: translateY(-2px); }
+.fun-stat:active { transform: translateY(0) scale(0.98); }
+.fun-stat-icon { font-size: 1.8rem; }
+.fun-stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  transition: transform .15s var(--ease);
+}
+.fun-stat-label { font-size: 0.8rem; color: var(--text-dim); line-height: 1.4; }
+.fun-stat-label em { font-style: normal; opacity: 0.6; }
+
 .about-card { padding: 30px; display: flex; flex-direction: column; gap: 18px; }
 .about-card h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); }
 .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -522,6 +547,70 @@ main { position: relative; z-index: 3; }
 .timeline-content h3 { font-size: 1.15rem; margin: 6px 0 4px; }
 .timeline-content p { color: var(--text-dim); font-size: 0.9rem; }
 
+/* ===== Confession Booth ===== */
+.confess-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: start;
+}
+.confess-lead { font-size: 1.1rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 24px; max-width: 440px; }
+.confess-points { display: flex; flex-direction: column; gap: 12px; }
+.confess-points li {
+  padding-left: 22px;
+  position: relative;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.confess-points li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 7px;
+  width: 8px; height: 8px;
+  background: var(--accent-pink);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.confess-form {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.confess-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-top: 14px;
+}
+.confess-label span { text-transform: none; letter-spacing: 0; opacity: 0.7; }
+.confess-select, .confess-input, .confess-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color .2s;
+}
+.confess-select:focus, .confess-input:focus, .confess-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.confess-textarea { resize: vertical; min-height: 100px; }
+.confess-submit {
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+}
+
 /* ===== Contact ===== */
 .contact-grid {
   display: grid;
@@ -598,7 +687,7 @@ main { position: relative; z-index: 3; }
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .about-grid, .contact-grid, .confess-grid { grid-template-columns: 1fr; }
   .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
   .contact-visual { order: -1; max-width: 280px; margin: 0 auto; }
 }

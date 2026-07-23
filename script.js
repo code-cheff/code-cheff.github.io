@@ -67,9 +67,42 @@ const navObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -45% 0px' });
 sections.forEach(s => navObserver.observe(s));
 
+/* ===================== Coffee counter ===================== */
+(function initCoffeeCounter() {
+  const el = document.getElementById('coffeeStat');
+  const countEl = document.getElementById('coffeeCount');
+  if (!el || !countEl) return;
+  const BASE = 214; // starting estimate, because obviously it wasn't zero
+  let count = parseInt(localStorage.getItem('coffeeCount'), 10);
+  if (isNaN(count)) count = BASE;
+  countEl.textContent = count;
+  el.addEventListener('click', () => {
+    count += 1;
+    localStorage.setItem('coffeeCount', count);
+    countEl.textContent = count;
+    countEl.style.transform = 'scale(1.3)';
+    setTimeout(() => { countEl.style.transform = 'scale(1)'; }, 150);
+  });
+})();
+
+/* ===================== Confession booth ===================== */
+(function initConfessForm() {
+  const form = document.getElementById('confessForm');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const type = document.getElementById('confessType').value;
+    const name = document.getElementById('confessName').value.trim() || 'Anonymous';
+    const msg = document.getElementById('confessMsg').value.trim();
+    const subject = encodeURIComponent(`[Portfolio ${type}] from ${name}`);
+    const body = encodeURIComponent(`${msg}\n\n— ${name}`);
+    window.location.href = `mailto:sambhav170205@gmail.com?subject=${subject}&body=${body}`;
+  });
+})();
+
 /* ===================== Reveal on scroll ===================== */
 document.querySelectorAll(
-  '.about-text, .about-card, .skill-block, .project-card, .timeline-item, .contact-info, .contact-visual, .section-title'
+  '.about-text, .about-card, .skill-block, .project-card, .timeline-item, .contact-info, .contact-visual, .section-title, .confess-info, .confess-form'
 ).forEach(el => el.classList.add('reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {

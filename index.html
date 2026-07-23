@@ -36,6 +36,7 @@
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
+    <a href="#confessions">Confessions</a>
     <a href="#contact">Contact</a>
   </nav>
   <a href="Sambhav_Jain_Resume.pdf" download class="btn-download nav-download">
@@ -88,12 +89,28 @@
         <p>Highly-driven computer science student and <strong>AI/ML Engineer</strong> with
         growing expertise in building intelligent, localized systems — motivated to
         advance through targeted mentorship and challenging projects.</p>
+        <p>Outside of a code editor, I'm probably re-arranging a chessboard, sketching
+        something I'll never finish, or in the garden pretending I know what I'm doing
+        with the soil. I built <strong>Swara</strong> because I got tired of doing
+        repetitive things myself — so now she does them for me, and apparently runs
+        this website too. I like systems that quietly do the boring work so people
+        can focus on the interesting part, whether that's a farmer diagnosing a sick
+        plant in seconds or a study session that doesn't get derailed every ten minutes.</p>
         <ul class="about-points">
           <li>AI/ML Engineer specializing in building localized AI models</li>
           <li>Designed and developed a home security system</li>
           <li>Built <strong>Swara</strong> — my own personal AI assistant that automates my daily workflow</li>
           <li>Comfortable across the stack — from embedded logic to ML pipelines</li>
         </ul>
+        <div class="fun-stats">
+          <div class="fun-stat glass" id="coffeeStat">
+            <span class="fun-stat-icon">☕</span>
+            <div>
+              <span class="fun-stat-num" id="coffeeCount">0</span>
+              <span class="fun-stat-label">cups of coffee consumed building this site<br><em>(click to add one)</em></span>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="about-card glass">
         <h3>Soft Skills</h3>
@@ -234,9 +251,41 @@
     </div>
   </section>
 
+  <!-- CONFESSIONS -->
+  <section id="confessions" class="section confessions">
+    <h2 class="section-title"><span class="idx">05</span> Confession Booth</h2>
+    <div class="confess-grid">
+      <div class="confess-info">
+        <p class="confess-lead">Liked something? Hated the neon? Think I drink too much
+        coffee? Say it here — anonymously if you want. Swara reads every one
+        (and forwards the spicy ones to me).</p>
+        <ul class="confess-points">
+          <li>No login, no tracking — just say what you actually think</li>
+          <li>Bug reports, roasts, compliments, unsolicited career advice — all welcome</li>
+          <li>Opens your email app with the message pre-filled, you just hit send</li>
+        </ul>
+      </div>
+      <form class="confess-form glass" id="confessForm">
+        <label class="confess-label" for="confessType">Type</label>
+        <select id="confessType" class="confess-select">
+          <option value="Feedback">💬 Feedback</option>
+          <option value="Confession">🤫 Confession</option>
+          <option value="Bug Report">🐛 Bug Report</option>
+          <option value="Compliment">✨ Compliment</option>
+          <option value="Roast">🔥 Roast</option>
+        </select>
+        <label class="confess-label" for="confessName">Name <span>(optional — leave blank to stay anonymous)</span></label>
+        <input type="text" id="confessName" class="confess-input" placeholder="Anonymous">
+        <label class="confess-label" for="confessMsg">Your message</label>
+        <textarea id="confessMsg" class="confess-textarea" rows="4" placeholder="Type it out..." required></textarea>
+        <button type="submit" class="btn-primary confess-submit">Send it to Swara ↗</button>
+      </form>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact" class="section contact">
-    <h2 class="section-title"><span class="idx">05</span> Contact</h2>
+    <h2 class="section-title"><span class="idx">06</span> Contact</h2>
     <div class="contact-grid">
       <div class="contact-info">
         <p class="contact-lead">Have an opportunity, a project, or just want to talk AI/ML? My inbox is open.</p>
