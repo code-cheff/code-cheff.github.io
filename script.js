@@ -230,8 +230,86 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
 
-  let scrollY = 0;
-  window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+  // ===== Node facts: hover/tap a neural node to learn something about Sambhav =====
+  const FACTS = [
+    "I'm an AI/ML Engineer studying Computer Science at Manipal University Jaipur.",
+    "My personal AI assistant Swara automates my study workflow — and secretly runs this site.",
+    "I'm building E-mali, an app that helps farmers detect plant diseases from a photo.",
+    "I once built a home security system just because I could.",
+    "Python is my most fluent language — 95% and counting.",
+    "I also write C/C++, Kotlin, and Java.",
+    "My go-to ML stack is PyTorch and TensorFlow.",
+    "I play chess — badly, but with a lot of confidence.",
+    "Gardening is basically how I debug my brain.",
+    "I sketch things I never finish. It's a whole personality trait.",
+    "Dancing is my other rotation matrix.",
+    "I graduate in 2026 — allegedly.",
+    "Ask me about localized AI models sometime, I won't stop talking.",
+    "I built Swara because repeating myself got exhausting.",
+    "This neural sphere is just nodes and lines, no actual neurons. Yet.",
+    "I believe in problem solving over panicking.",
+    "Active listening is a skill I had to learn the hard way.",
+    "Before Manipal, I was at Alwar Public School.",
+    "The coffee counter in the About section is not fictional. Go check it.",
+    "OpenCV taught me a level of patience I didn't know I needed."
+  ];
+  const nodeFacts = nodePositions.map((_, i) => FACTS[i % FACTS.length]);
+
+  const raycaster = new THREE.Raycaster();
+  raycaster.params.Points.threshold = 0.14;
+  const ndc = new THREE.Vector2(-99, -99);
+  const tooltip = document.getElementById('nodeTooltip');
+  let hoveredIndex = -1;
+  let pointerX = 0, pointerY = 0;
+
+  function updateNdc(clientX, clientY) {
+    ndc.x = (clientX / window.innerWidth) * 2 - 1;
+    ndc.y = -(clientY / window.innerHeight) * 2 + 1;
+    pointerX = clientX;
+    pointerY = clientY;
+  }
+
+  function checkNodeHover() {
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObject(nodeCloud);
+    if (hits.length) {
+      const idx = hits[0].index;
+      if (idx !== hoveredIndex) {
+        hoveredIndex = idx;
+        tooltip.textContent = nodeFacts[idx];
+        tooltip.classList.add('show');
+      }
+      tooltip.style.left = pointerX + 'px';
+      tooltip.style.top = pointerY + 'px';
+    } else if (hoveredIndex !== -1) {
+      hoveredIndex = -1;
+      tooltip.classList.remove('show');
+    }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    updateNdc(e.clientX, e.clientY);
+  });
+  window.addEventListener('mouseleave', () => {
+    ndc.set(-99, -99);
+    hoveredIndex = -1;
+    tooltip.classList.remove('show');
+  });
+
+  // tap support for touch devices
+  window.addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
+    const touch = e.touches[0];
+    updateNdc(touch.clientX, touch.clientY);
+    checkNodeHover();
+    if (hoveredIndex !== -1) {
+      clearTimeout(window.__nodeTooltipTimer);
+      window.__nodeTooltipTimer = setTimeout(() => {
+        hoveredIndex = -1;
+        tooltip.classList.remove('show');
+      }, 3000);
+    }
+  }, { passive: true });
 
   const clock = new THREE.Clock();
   function tick() {
@@ -249,8 +327,11 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     camera.position.x += (targetX * 0.6 - camera.position.x) * 0.04;
     camera.position.y += (-targetY * 0.4 - camera.position.y) * 0.04;
-    camera.position.z = 6 + scrollY * 0.0015;
     camera.lookAt(0, 0, 0);
+
+    scene.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    checkNodeHover();
 
     renderer.render(scene, camera);
     requestAnimationFrame(tick);

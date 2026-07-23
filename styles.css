@@ -364,6 +364,54 @@ main { position: relative; z-index: 3; }
   color: var(--accent);
 }
 
+.node-hint {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  max-width: 380px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+.node-hint-mobile { display: none; }
+
+/* ===== Node tooltip ===== */
+.node-tooltip {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 9998;
+  max-width: 240px;
+  padding: 10px 14px;
+  background: rgba(10,14,26,0.92);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 14px)) scale(0.9);
+  transition: opacity .15s var(--ease), transform .15s var(--ease);
+  box-shadow: 0 8px 24px -6px rgba(94,234,212,0.35);
+}
+.node-tooltip.show {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 18px)) scale(1);
+}
+.node-tooltip::before {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -6px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px; height: 10px;
+  background: rgba(10,14,26,0.92);
+  border-right: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .node-hint-mobile { display: inline; }
+}
+
 .scroll-hint {
   position: absolute;
   bottom: 36px; left: 50%;
